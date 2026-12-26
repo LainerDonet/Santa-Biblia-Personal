@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lector de la Santa Biblia con navegación por libro, capítulo y versículo.">
+<title>Santa Biblia | Reina-Valera Actualizada 2015</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data/RVA2015_vid_1782.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Mostrar índice"><span class="menu-icon"></span></button>
+  <a class="brand" href="#" id="homeLink" aria-label="Santa Biblia, inicio"><span class="brand-icon" aria-hidden="true">✝</span><span><strong>Santa Biblia</strong><small id="brandEdition">REINA-VALERA ACTUALIZADA 2015</small></span></a>
+  <form id="quickSearch" class="search" role="search">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    <input id="reference" type="search" placeholder="Buscar libro y capítulo…" aria-label="Buscar libro y capítulo" autocomplete="off" required>
+    <button type="submit">Ir</button>
+    <div class="suggestions" id="suggestions" role="listbox" hidden></div>
+    <span class="search-error" id="searchError" role="status"></span>
+  </form>
+  <div class="header-actions">
+    <button id="theme" class="icon-button" title="Cambiar tema" aria-label="Cambiar tema">☾</button>
+    <button id="importButton" class="primary"><span aria-hidden="true">＋</span> Cargar Biblia</button>
+  </div>
+</header>
+<aside id="sidebar" class="sidebar" aria-label="Índice de la Biblia">
+  <div class="sidebar-title"><div><span class="eyebrow">BIBLIOTECA</span><h2>Índice</h2></div><button class="icon-button close-menu" id="closeMenu" aria-label="Cerrar índice">×</button></div>
+  <div class="index-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="bookFilter" type="search" placeholder="Filtrar libros" aria-label="Filtrar libros"></div>
+  <div class="testaments" id="testaments"><button data-testament="all" class="active">Todos</button><button data-testament="old">Antiguo</button><button data-testament="new">Nuevo</button></div>
+  <div id="books" class="book-list"></div>
+  <div class="sidebar-footer"><span>✦</span><div><strong>66 libros</strong><small>Antiguo y Nuevo Testamento</small></div></div>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+<main class="reader">
+  <section class="reader-header">
+    <div><span id="testamentLabel" class="eyebrow">ANTIGUO TESTAMENTO</span><h1 id="chapterTitle">Génesis 1</h1><p id="editionLabel">Reina-Valera Actualizada 2015</p></div>
+    <div class="reader-tools">
+      <button id="fontDown" class="tool-button" aria-label="Disminuir tamaño de letra" title="Disminuir letra">A−</button>
+      <button id="fontUp" class="tool-button" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+      <button id="bookmark" class="tool-button" title="Guardar posición de lectura" aria-label="Guardar posición de lectura"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
+    </div>
+  </section>
+  <div id="importNotice" class="import-notice"><span>No se ha cargado la edición incluida. Puedes seleccionar un archivo bíblico completo.</span><button id="noticeImport">Cargar archivo</button></div>
+  <section class="reader-stage" aria-label="Páginas del libro">
+    <div class="book" id="openBook">
+      <article class="page left-page" id="pageLeft"><div class="running-head"></div><div class="page-content"></div><div class="folio"></div></article>
+      <article class="page right-page" id="pageRight"><div class="running-head"></div><div class="page-content"></div><div class="folio"></div></article>
+    </div>
+  </section>
+  <nav class="pagination" aria-label="Navegación de lectura">
+    <button id="prev" class="nav-button" aria-label="Página anterior"><span class="chevron prev" aria-hidden="true"></span><span>Anterior</span></button>
+    <div class="position"><strong id="pagePosition">Página 1</strong><span id="chapterPosition">Salmos 23</span></div>
+    <button id="next" class="nav-button" aria-label="Página siguiente"><span>Siguiente</span><span class="chevron next" aria-hidden="true"></span></button>
+  </nav>
+  <div class="chapter-nav"><button id="prevChapter">Capítulo anterior</button><button id="chapterPicker">Elegir capítulo</button><button id="nextChapter">Capítulo siguiente</button></div>
+  <p id="importStats" class="import-stats" hidden></p><p id="editionCopyright" class="edition-copyright" hidden></p><div class="reader-footer"><span id="status" role="status"></span><button id="resume" hidden>Volver a mi marcador</button></div>
+</main>
+</div>
+<dialog id="importDialog" class="dialog">
+  <form method="dialog" class="dialog-head"><div><span class="eyebrow">EDICIÓN DIGITAL</span><h2>Cargar Biblia</h2></div><button class="icon-button" aria-label="Cerrar">×</button></form>
+  <p>Selecciona una copia digital que tengas autorización para utilizar. El texto se guardará localmente en este navegador, sin enviarse a un servidor.</p>
+  <label class="file-zone" for="bibleFile"><span class="file-icon">⇧</span><strong>Seleccionar archivo bíblico</strong><span>JSON, CSV, TSV o TXT</span><input type="file" id="bibleFile" accept=".json,.csv,.tsv,.txt,application/json,text/plain,text/csv"></label>
+  <p class="file-status" id="fileStatus" role="status">Ningún archivo seleccionado.</p>
+  <details><summary>Formatos compatibles</summary><p>JSON: lista de versículos con <code>libro</code>, <code>capitulo</code>, <code>versiculo</code>, <code>texto</code>, o libros con una matriz de capítulos y versículos. También se admite el formato de RVA2015 con <code>items</code>, <code>verse_numbers</code> y <code>lines</code>.</p><p>CSV/TSV: columnas <code>libro,capitulo,versiculo,texto</code>. TXT: una referencia y texto por línea, por ejemplo <code>Génesis 1:1 [texto]</code>.</p><button class="text-link" id="downloadTemplate" type="button">Descargar plantilla CSV</button></details>
+  <label class="edition-input">Nombre de la edición <input id="editionName" type="text" placeholder="p. ej. Reina-Valera 1909" maxlength="80"></label>
+  <div class="dialog-actions"><button id="clearData" class="text-link" type="button" hidden>Volver a RVA2015</button><button id="confirmImport" class="primary" type="button" disabled>Importar texto</button></div>
+</dialog>
+<dialog id="chapterDialog" class="dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">NAVEGACIÓN</span><h2 id="chapterDialogTitle">Elegir capítulo</h2></div><button class="icon-button" aria-label="Cerrar">×</button></form><div class="chapter-grid" id="dialogChapters"></div></dialog>
+</body>
+</html>
